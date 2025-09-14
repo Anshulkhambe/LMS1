@@ -1,0 +1,59 @@
+package com.eduverse.lms.mapper;
+
+import com.eduverse.lms.dto.ClassBatchDTO;
+import com.eduverse.lms.entity.ClassBatch;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Component
+public class ClassBatchMapper {
+
+    public ClassBatchDTO toDTO(ClassBatch classBatch) {
+        if (classBatch == null) return null;
+
+        ClassBatchDTO dto = new ClassBatchDTO();
+        dto.setId(classBatch.getId());
+        dto.setClassName(classBatch.getClassName());
+        dto.setDescription(classBatch.getDescription());
+        dto.setSubject(classBatch.getSubject());
+        dto.setGrade(classBatch.getGrade());
+        dto.setStartDate(classBatch.getStartDate());
+        dto.setEndDate(classBatch.getEndDate());
+        dto.setMaxStudents(classBatch.getMaxStudents());
+        dto.setSchedule(classBatch.getSchedule());
+        dto.setLocation(classBatch.getLocation());
+        dto.setCode(classBatch.getCode());
+        dto.setIsActive(classBatch.getIsActive());
+        dto.setCreatedAt(classBatch.getCreatedAt());
+        dto.setUpdatedAt(classBatch.getUpdatedAt());
+        dto.setEnrolledStudents(classBatch.getStudents().size());
+        return dto;
+    }
+
+    public List<ClassBatchDTO> toDTOList(List<ClassBatch> classBatches) {
+        return classBatches.stream().map(this::toDTO).toList();
+    }
+
+    public ClassBatch toEntity(ClassBatchDTO dto) {
+        if (dto == null) return null;
+
+        ClassBatch classBatch = new ClassBatch();
+        classBatch.setId(dto.getId());
+        classBatch.setClassName(dto.getClassName());
+        classBatch.setDescription(dto.getDescription());
+        classBatch.setSubject(dto.getSubject());
+        classBatch.setGrade(dto.getGrade());
+        classBatch.setStartDate(dto.getStartDate());
+        classBatch.setEndDate(dto.getEndDate());
+        classBatch.setMaxStudents(dto.getMaxStudents());
+        classBatch.setSchedule(dto.getSchedule());
+        classBatch.setLocation(dto.getLocation());
+        classBatch.setCode(dto.getCode());
+        classBatch.setIsActive(dto.getIsActive());
+        return classBatch;
+    }
+}
